@@ -4,6 +4,8 @@
 #include "duckdb.hpp"
 #include "duckdb/common/exception.hpp"
 #include "duckdb/function/scalar_function.hpp"
+#include "duckdb/planner/filter/optional_filter.hpp"
+#include "duckdb/planner/filter/in_filter.hpp"
 #include <duckdb/parser/parsed_data/create_scalar_function_info.hpp>
 #include "object_pool.h"
 #include "elog.h"
