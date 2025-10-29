@@ -1,0 +1,23 @@
+# name: test/sql/nusp_rtdb.test
+# description: test nusp_rtdb extension
+# group: [sql]
+
+# Before we load the extension, this will fail
+statement error
+SELECT nusp_rtdb('Sam');
+----
+Catalog Error: Scalar Function with name nusp_rtdb does not exist!
+
+# Require statement will ensure this test is run with this extension loaded
+require nusp_rtdb
+
+# Confirm the extension works
+query I
+SELECT nusp_rtdb('Sam');
+----
+NuspRtdb Sam 🐥
+
+query I
+SELECT nusp_rtdb_openssl_version('Michael') ILIKE 'NuspRtdb Michael, my linked OpenSSL version is OpenSSL%';
+----
+true
